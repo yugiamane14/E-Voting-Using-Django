@@ -7,16 +7,27 @@
     <h2>Vote Your Choice</h2>
     <h4>Pick your favourite {{category.title}}</h4>
 
-    {% if msg  %}
+    {% if msg == "voted" %}
 
-    
-    <div class="alert alert-primary" role="alert">
-      You have already voted in this category
-    </div>
+<div class="alert alert-primary" role="alert">
+  You have already voted in this category
+</div>
 
-    <a class="btn btn-primary btn-lg" href="{% url 'result' category.slug %}">See Result</a>
+<a class="btn btn-primary btn-lg" href="{% url 'result' category.slug %}">
+  See Result
+</a>
 
-    {% else %}
+{% elif msg == "closed" %}
+
+<div class="alert alert-danger" role="alert">
+  Voting has ended
+</div>
+
+<a class="btn btn-primary btn-lg" href="{% url 'result' category.slug %}">
+  See Result
+</a>
+
+{% else %}
 
 
 

@@ -7,6 +7,9 @@ class Category(models.Model):
     title = models.CharField(max_length=200)
     slug = models.SlugField(blank=True, null=True)
     description = models.TextField(blank=True, null=True)
+
+    end_time = models.DateTimeField()
+
     total_vote = models.IntegerField(default=0)
     voters = models.ManyToManyField(User, blank=True)
     
